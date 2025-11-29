@@ -1,1 +1,51 @@
 diseño de navegacion
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laboratorio - Barra navegación</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="navbar" id="mainNav">
+      <div class="brand">MiSitio</div>
+
+      <!-- botón hamburguesa para móvil -->
+      <button id="navToggle" class="nav-toggle" aria-label="Abrir navegación">
+        <span class="hamburger"></span>
+      </button>
+
+      <ul class="nav-list" id="navList">
+        <li><a href="#inicio">Inicio</a></li>
+
+        <li class="has-submenu">
+          <a href="#servicios">Servicios ▾</a>
+          <!-- Submenú -->
+          <ul class="submenu">
+            <li><a href="#s1">Servicio 1</a></li>
+            <li><a href="#s2">Servicio 2</a></li>
+            <li><a href="#s3">Servicio 3</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#acerca">Acerca</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido de ejemplo para poder hacer scroll -->
+  <main class="content">
+    <section id="inicio"><h1>Inicio</h1><p>Contenido...</p></section>
+    <section id="servicios"><h2>Servicios</h2><p>Contenido...</p></section>
+    <section id="acerca"><h2>Acerca</h2><p>Contenido...</p></section>
+    <section id="contacto"><h2>Contacto</h2><p>Contenido...</p></section>
+    <div style="height:1200px;"></div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

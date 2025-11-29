@@ -1,0 +1,135 @@
+/* Reset ligero */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Encabezado / navbar */
+.site-header {
+  width: 100%;
+  /* si quieres que el contenido siguiente no quede pegado debajo de la barra fija,
+     añade padding-top al main igual a la altura de la nav (ver más abajo) */
+}
+
+/* Barra fija */
+.navbar {
+  position: fixed; /* mantiene fija al hacer scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background: #0b4f8a; /* color ejemplo */
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.brand { font-weight: 700; font-size: 1.1rem; }
+
+/* Lista de navegación (desktop) */
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* enlaces */
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  display: inline-block;
+}
+
+/* Submenú */
+.has-submenu { position: relative; }
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  color: #333;
+  min-width: 180px;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  list-style: none;
+  display: none; /* oculto por defecto */
+  padding: 0.5rem 0;
+  z-index: 1100;
+}
+.submenu li a { color: #333; padding: 0.5rem 1rem; display: block; }
+
+/* Mostrar submenú al pasar el ratón (desktop) */
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
+  display: block;
+}
+
+/* Botón hamburguesa (oculto en desktop) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.hamburger {
+  width: 26px;
+  height: 2px;
+  background: #fff;
+  display: block;
+  position: relative;
+}
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  background: #fff;
+}
+.hamburger::before { top: -8px; }
+.hamburger::after  { top: 8px; }
+
+/* Espacio para el contenido, evita que quede oculto bajo la nav */
+.content { padding-top: 80px; }
+
+/* ----------------- Responsive (móvil) ----------------- */
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+
+  .nav-list {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #0b4f8a;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem;
+    transform: translateY(-10px);
+    transition: transform .2s ease, opacity .2s ease;
+    display: none; /* oculto por defecto en móvil */
+  }
+
+  /* cuando la clase .open esté activada mostramos el menú */
+  .nav-list.open { display: flex; }
+
+  .nav-list a { padding: 0.75rem 0; width: 100%; }
+
+  /* Submenú en móvil: se mostrará expandido al pulsar */
+  .submenu {
+    position: static;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    margin-top: 0.25rem;
+    display: none;
+  }
+  .has-submenu.open > .submenu { display: block; }
+
+  /* Ajustes visuales (opcional) */
+  .navbar { height: 56px; padding: 0 0.75rem; }
+  .content { padding-top: 72px; }
+}
